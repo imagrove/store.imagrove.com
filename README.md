@@ -1,12 +1,12 @@
 # Imagrove 产品站（已并入主站）
 
-> **状态：已并入主站**（2026-11-27）。产品目录现由 `imagrove.com` 的 `/products/` 提供，内容、页面与后台都已迁过去，本仓库保留作历史参考，不再单独部署。并站过程见 [`LOG.md`](./LOG.md) 同日条目。
+> **状态：已并入主站**（2026-11-27）。产品目录现由 `imagrove.com` 的 `/products/` 提供，内容、页面与后台都已迁过去，本仓库保留作历史参考，不再单独部署。并站过程见本地 `Private/LOG.md`（内部工作文档，不入仓）同日条目。
 
 Astro 静态产品目录。产品写在仓库的 Markdown 里，市场与产品同事通过 Decap 后台编辑，推 `main` 自动构建上线。
 
 - 线上：https://imagrove.github.io/store.imagrove.com/
 - 仓库：`github.com/imagrove/store.imagrove.com`
-- 工作日志：[`LOG.md`](./LOG.md) ｜ 并入主站的方案：[`待办.md`](./待办.md)
+- 工作日志：`Private/LOG.md` ｜ 并入主站的方案：`Private/待办.md`（两份均为内部工作文档，2026-12-03 起已 gitignore、不入仓，只留本地）
 
 ## 当前状态
 
@@ -131,5 +131,5 @@ npx wrangler@4 secret put GITHUB_CLIENT_SECRET
 1. **文案改英文** —— 面向海外客户，现在全站中文。计划：内容字段写英文值，Decap 后台的字段标签保持中文，界面固定文案抽成一份 copy 表便于将来做双语。
 2. **换真图与真参数** —— 现在三个产品共用 `public/uploads/product-placeholder.svg`，参数是示例值。
 3. **部署 OAuth Worker** —— 见上文，需要一枚 Workers 权限的 Cloudflare token。
-4. **定去处** —— 并入主站 `/products/` 还是独立子域，三种方式的对比与执行步骤见 [`待办.md`](./待办.md)。
+4. **定去处** —— 并入主站 `/products/` 还是独立子域，三种方式的对比与执行步骤见本地 `Private/待办.md`（不入仓）。
 5. ~~恢复动态板块~~ —— 已移除：内容并入主站后本站不再承担内容运营，posts 集合与路由一并删除。

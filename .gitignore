@@ -25,3 +25,6 @@ oauth-worker/.wrangler/
 
 # jetbrains setting folder
 .idea/
+
+# 内部工作文档（进度、日志、部署与防线说明）整体不入库，2026-12-03 起
+Private/
