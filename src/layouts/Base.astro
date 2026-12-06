@@ -3,6 +3,7 @@ import { base } from '../lib/url';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import BrandWordmark from '../components/BrandWordmark.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title: string;
@@ -10,7 +11,6 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -39,29 +39,6 @@ const year = new Date().getFullYear();
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <BrandWordmark height="22px" />
-          <p>面向海外的硬件定制与批量交付，覆盖方案定义、打样验证到量产的全流程。</p>
-        </div>
-        <div class="footer-col">
-          <h4>产品</h4>
-          <ul>
-            <li><a href={`${base}products/`}>全部产品</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>合作</h4>
-          <ul>
-            <li><a href="https://imagrove.com/odm/">提交询盘</a></li>
-            <li><a href="https://imagrove.com/">imagrove.com</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div class="container">© {year} Imagrove</div>
-      </div>
-    </footer>
+    <SiteFooter current="store" />
   </body>
 </html>
