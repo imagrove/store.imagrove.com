@@ -1,8 +1,10 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (manual, retired)
 
+# 2026-12-06 停用 push 自动发布：本站内容已于 2026-11-27 并入主站 /products/，
+# store.imagrove.com 域名现在 308 到阿里国际站，GitHub Pages 上那套项目页已无意义；
+# 且 astro.config 已把 base 改回 '/'（与项目页路径不兼容），继续自动发布只会产出坏站。
+# 保留本文件作历史参考：需要重看旧版时手动 Run workflow。
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

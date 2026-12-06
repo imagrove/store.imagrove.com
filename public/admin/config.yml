@@ -15,7 +15,7 @@ logo_url: https://imagrove.github.io/store.imagrove.com/favicon.svg
 publish_mode: simple
 
 media_folder: public/uploads
-public_folder: /store.imagrove.com/uploads
+public_folder: /uploads
 
 collections:
   - name: posts
