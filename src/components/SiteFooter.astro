@@ -19,11 +19,22 @@ export type SiteKey =
   | 'odm';
 
 interface Props {
-  /** 本站标识：对应项不渲染成链接，改为当前态（§8.1） */
+  /**
+   * 本站标识。**通常不需要传**：组件会用 `Astro.site` 的 host 与各条目 URL
+   * 自动比对，判定哪一项是当前站。仅在 `astro.config` 的 site 不是本站域名时
+   * 才需要显式指定（例：store 的 site 仍是 GitHub Pages 项目页）。
+   */
   current?: SiteKey;
 }
 
 const { current } = Astro.props;
+
+/** 当前站 host：优先 Astro.site（构建时由 site 配置得出），退化到请求 host */
+const SELF_HOST = Astro.site?.host ?? Astro.url.host;
+
+/** 判定某一条是不是本站：显式传入则听传入的，否则按 host 自动比对 */
+const isSelf = (item: { key: SiteKey; href: string }) =>
+  current ? item.key === current : new URL(item.href).host === SELF_HOST;
 
 const MAIN_SITE = 'https://imagrove.com/';
 
@@ -45,6 +56,7 @@ const CONTACT = [
   { label: 'bilibili', href: 'https://space.bilibili.com/242956317', external: true },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/taoxue1982/', external: true },
   { label: 'X', href: 'https://x.com/NiuPiPi1982', external: true },
+  { label: 'Facebook', href: 'https://www.facebook.com/imagrove', external: true },
 ];
 
 const year = new Date().getFullYear();
@@ -57,7 +69,7 @@ const year = new Date().getFullYear();
       <nav class="ig-footer__matrix" aria-label="Imagrove 站点矩阵">
         {
           MATRIX.map((item) =>
-            item.key === current ? (
+            isSelf(item) ? (
               <span class="ig-footer__item is-current" aria-current="page">
                 {item.label}
               </span>
