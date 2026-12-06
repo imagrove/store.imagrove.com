@@ -117,11 +117,18 @@ const year = new Date().getFullYear();
   .ig-footer__matrix {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.75rem 1.5rem;
     font-size: 0.875rem;
   }
 
+  /* 当前站渲染为 <span>、其余为 <a>；两者必须用同一个盒子模型，
+     否则宿主站的全局 a 样式会让文字基线错位（2026-12-06 drone 实测错约 10px）。 */
   .ig-footer__item {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.25;
+    vertical-align: middle;
     color: var(--text-secondary, var(--sl-color-gray-3, #9ca3af));
     text-decoration: none;
     transition: color 0.2s ease;
